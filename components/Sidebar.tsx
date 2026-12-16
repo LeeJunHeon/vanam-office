@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import { useSession, signOut } from "next-auth/react";
 import { visibleMenus, type MenuIcon, type Page } from "@/lib/menus";
-import ThemeToggle from "@/components/ThemeToggle";
 
 interface SidebarProps {
   currentPage: Page;
@@ -150,9 +149,6 @@ export default function Sidebar({
             >
               <LogOut size={16} />
             </button>
-          </div>
-          <div className="px-3 pt-1">
-            <ThemeToggle className="w-full" />
           </div>
         </div>
       </aside>
