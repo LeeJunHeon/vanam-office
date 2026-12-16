@@ -1,8 +1,10 @@
 @import "tailwindcss";
+/* 다크 모드 색 표 (밝은 화면은 원래 색 그대로) */
+@import "./theme.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: light-dark(#ffffff, #111317);
+  --foreground: light-dark(#171717, #e8eaed);
 }
 
 @theme inline {
@@ -14,4 +16,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 화면 코드의 style 에 적힌 색: 밝은 화면은 원래 값, 어두운 화면 값은 theme.css 와 같은 규칙 */
+:root {
+  --ui-indigo-50: light-dark(#eef2ff, #22273d);
+  --ui-text-indigo-500: light-dark(#6366f1, #7c86ff);
 }

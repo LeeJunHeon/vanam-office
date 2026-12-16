@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useSession, signOut } from "next-auth/react";
 import { visibleMenus, type MenuIcon, type Page } from "@/lib/menus";
+import ThemeToggle from "@/components/ThemeToggle";
 
 interface SidebarProps {
   currentPage: Page;
@@ -88,8 +89,8 @@ export default function Sidebar({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               {/* 포털 lib/portal-apps.ts 와 같은 값(아이콘·iconBgColor·iconColor, 32px 상자·아이콘 16px·strokeWidth 1.8) — 바꿀 때 같이 바꿀 것 */}
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eef2ff]">
-                <Briefcase size={16} color="#6366f1" strokeWidth={1.8} />
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ui-indigo-50)]">
+                <Briefcase size={16} style={{ color: "var(--ui-text-indigo-500)" }} strokeWidth={1.8} />
               </div>
               <div>
                 <h1 className="text-sm font-bold text-gray-900">경영지원</h1>
@@ -149,6 +150,9 @@ export default function Sidebar({
             >
               <LogOut size={16} />
             </button>
+          </div>
+          <div className="px-3 pt-1">
+            <ThemeToggle className="w-full" />
           </div>
         </div>
       </aside>
